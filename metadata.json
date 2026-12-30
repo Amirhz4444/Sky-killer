@@ -1,0 +1,6 @@
+{
+  "name": "آسمان‌نورد",
+  "description": "بازی اکشن جت جنگنده سه‌بعدی با موتور Three.js، پرواز در تنگه خورشید و شب نئون، موشک هوشمند، بوست و غلت هوایی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
