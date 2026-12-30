@@ -39,4 +39,7 @@
     <string name="cd_boost">فعال‌سازی پس‌سوز</string>
     <string name="cd_roll">اجرای غلت هوایی</string>
     <string name="cd_fire">تغییر حالت آتش</string>
+    <string name="credit_guardian_owl">ساخته شده توسط گروه جغد نگهبان</string>
+    <string name="credit_instagram_url">https://www.instagram.com/guardian.owl44?gwpx=eHFiemthOHZqYWdm</string>
+    <string name="cd_open_instagram">باز کردن صفحه اینستاگرام گروه جغد نگهبان</string>
 </resources>

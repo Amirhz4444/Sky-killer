@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.EmojiEvents
@@ -52,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -335,6 +337,9 @@ fun MainMenuOverlay(
     onToggleMute: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val uriHandler = LocalUriHandler.current
+    val instagramUrl = stringResource(R.string.credit_instagram_url)
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -434,9 +439,9 @@ fun MainMenuOverlay(
                 .align(Alignment.BottomCenter)
                 .widthIn(max = 520.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 22.dp),
+                .padding(horizontal = 20.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             // Jet Class selector row
             Column(
@@ -534,6 +539,45 @@ fun MainMenuOverlay(
                 color = TextSecondary.copy(alpha = 0.8f),
                 textAlign = TextAlign.Center,
             )
+
+            // Framed clickable developer credit linking to Instagram
+            Surface(
+                color = CockpitSurface,
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .border(
+                        width = 1.dp,
+                        color = HudCyan.copy(alpha = 0.45f),
+                        shape = RoundedCornerShape(10.dp),
+                    )
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable {
+                        runCatching { uriHandler.openUri(instagramUrl) }
+                    }
+                    .testTag("menu_credit_instagram"),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.credit_guardian_owl),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                        color = TextPrimary,
+                        textAlign = TextAlign.Center,
+                    )
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                        contentDescription = stringResource(R.string.cd_open_instagram),
+                        tint = HudCyan,
+                        modifier = Modifier.size(14.dp),
+                    )
+                }
+            }
         }
         }
     }
